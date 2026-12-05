@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUANTIX - إدارة النتائج</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary:#3157d5;
+    --dark:#172554;
+    --bg:#f4f7fc;
+}
+
+* {font-family:'Cairo',sans-serif}
+
+body {background:var(--bg);color:#26334d}
+
+.navbar {
+    background:linear-gradient(120deg,#172554,#3157d5);
+    padding:17px 0;
+}
+
+.navbar-brand {font-weight:800;font-size:22px}
+
+.hero {
+    background:linear-gradient(120deg,#172554,#3157d5);
+    color:white;
+    padding:35px;
+    border-radius:18px;
+    margin:30px 0;
+}
+
+.hero h1 {font-weight:800}
+
+.stat-card,.main-card {
+    background:white;
+    border:1px solid #e9edf5;
+    border-radius:16px;
+    padding:22px;
+    height:100%;
+    box-shadow:0 5px 20px #17255408;
+}
+
+.stat-icon {
+    width:45px;height:45px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;margin-bottom:12px;
+}
+
+.blue{background:#e8efff;color:#3157d5}
+.green{background:#e3f8ee;color:#16a36a}
+.orange{background:#fff1df;color:#e58a24}
+.purple{background:#f0eaff;color:#8155d8}
+
+.stat-card p{color:#7b879b;font-size:14px;margin-bottom:5px}
+.stat-card h2{font-weight:800;color:var(--dark)}
+
+.section-title{font-weight:800;color:var(--dark);font-size:19px}
+.section-desc{font-size:13px;color:#7b879b;margin-bottom:22px}
+
+.form-label{font-weight:700;font-size:14px}
+
+.form-control {
+    padding:12px;
+    border-radius:10px;
+    background:#fbfcff;
+}
+
+.form-control:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px #3157d51a;
+}
+
+.btn-primary-custom {
+    background:var(--primary);
+    color:white;
+    border:0;
+    padding:12px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.btn-primary-custom:hover{background:#2344b2;color:white}
+
+.table{white-space:nowrap}
+.table thead th{
+    background:#f5f7fc;
+    color:#58657b;
+    font-size:13px;
+    padding:15px;
+    border:0;
+}
+.table tbody td{padding:14px;vertical-align:middle;font-size:13px}
+
+.status{
+    padding:5px 11px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+}
+.passed{background:#e3f8ee;color:#138754}
+.failed{background:#fff0ef;color:#d74747}
+
+.btn-delete{
+    border:0;background:#fff0ef;color:#d74747;
+    border-radius:8px;padding:7px 11px;
+}
+
+.btn-mercy{
+    background:linear-gradient(120deg,#7950d8,#5034a8);
+    color:white;border:0;border-radius:10px;
+    padding:13px;font-weight:700;
+}
+.btn-mercy:hover{color:white;opacity:.9}
+
+.mercy-card{background:#faf8ff;border-color:#e8defe}
+.report-box{
+    background:white;border:1px solid #e9e2fb;
+    border-radius:12px;padding:20px;min-height:100px;
+}
+.report-item{padding:12px;border-bottom:1px solid #eee}
+footer{background:#172554;color:#bdc9e4;padding:25px;margin-top:45px;text-align:center}
+
+@media(max-width:576px){
+    .hero{padding:23px}
+    .hero h1{font-size:23px}
+    .main-card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container">
+<a class="navbar-brand text-white" href="#">
+<i class="bi bi-mortarboard-fill"></i> QUANTIX
+</a>
+<span class="text-white small">نظام إدارة النتائج</span>
+</div>
+</nav>
+
+<main class="container">
+
+<!-- Header -->
+<section class="hero">
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+<div>
+<span class="badge bg-light text-primary mb-3">ACADEMIC MANAGEMENT</span>
+<h1>نظام إدارة النتائج</h1>
+<p class="mb-0 text-white-50">
+عالم متكامل للنتائج والتقييم الأكاديمي.</p>
+</div>
+<i class="bi bi-mortarboard-fill display-1 opacity-25"></i>
+</div>
+</section>
+
+<!-- Statistics -->
+<div class="row g-3 mb-4">
+
+<div class="col-md-4">
+<div class="stat-card">
+<div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+<p>إجمالي الطلاب</p>
+<h2 id="studentsCount">0</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stat-card">
+<div class="stat-icon green"><i class="bi bi-graph-up-arrow"></i></div>
+<p>المتوسط العام للدرجات </p>
+<h2 id="overallAverage">0%</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stat-card">
+<div class="stat-icon orange"><i class="bi bi-exclamation-circle-fill"></i></div>
+<p>الطلاب المؤهلون للرأفة</p>
+<h2 id="atRiskCount">0</h2>
+</div>
+</div>
+
+</div>
+
+<!-- Add Student -->
+<section class="main-card mb-4">
+
+<h4 class="section-title">
+<i class="bi bi-person-plus-fill text-primary"></i>
+إضافة طالب جديد
+</h4>
+<p class="section-desc">أدخل بيانات الطالب والدرجات الدراسية.</p>
+
+<div id="errorBox" class="alert alert-danger d-none"></div>
+<div id="successBox" class="alert alert-success d-none"></div>
+
+<form id="studentForm">
+<div class="row g-3">
+
+<div class="col-12">
+<label class="form-label" for="studentName">اسم الطالب</label>
+<input type="text" id="studentName" class="form-control" placeholder="أدخل اسم الطالب">
+</div>
+
+<div class="col-md-4">
+<label class="form-label" for="subject1">المادة الأولى</label>
+<input type="number" id="subject1" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+</div>
+
+<div class="col-md-4">
+<label class="form-label" for="subject2">المادة الثانية</label>
+<input type="number" id="subject2" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+</div>
+
+<div class="col-md-4">
+<label class="form-label" for="subject3">المادة الثالثة</label>
+<input type="number" id="subject3" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+</div>
+
+<div class="col-12">
+<label class="form-label" for="attendance">نسبة الحضور (%)</label>
+<input type="number" id="attendance" class="form-control" placeholder="0 - 100" min="0" max="100" step="any">
+</div>
+
+<div class="col-12">
+<button type="submit" class="btn btn-primary-custom w-100">
+<i class="bi bi-plus-circle"></i> تسجيل نتيجة طالب جديد
+</button>
+</div>
+
+</div>
+</form>
+</section>
+
+<!-- Students -->
+<section class="main-card mb-4">
+
+<h4 class="section-title">
+<i class="bi bi-table text-primary"></i>
+قائمة الطلاب
+</h4>
+<p class="section-desc">الطلاب المسجلون ودرجاتهم الأكاديمية.</p>
+
+<div class="table-responsive">
+<table class="table align-middle">
+<thead>
+<tr>
+<th>#</th>
+<th>اسم الطالب</th>
+<th>المادة 1</th>
+<th>المادة 2</th>
+<th>المادة 3</th>
+<th>المتوسط</th>
+<th>الحضور</th>
+<th>الحالة</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="studentsTableBody">
+<tr><td colspan="9" class="text-center text-secondary py-4">لا يوجد طلاب حتى الآن</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- Mercy Committee -->
+<section class="main-card mercy-card mb-4">
+
+<h4 class="section-title">
+<i class="bi bi-award-fill" style="color:#7950d8"></i>
+نظام تحسين النتائج
+</h4>
+<p class="section-desc">معالجة الطلاب الذين يقع متوسط درجاتهم بين 40 و49.</p>
+
+<button id="mercyBtn" class="btn btn-mercy w-100">
+<i class="bi bi-stars"></i>  تطبيق التقييم الاضافي 
+</button>
+
+<div id="reportBox" class="report-box mt-4">
+<div class="text-center text-secondary">
+<i class="bi bi-clipboard-data fs-2"></i>
+<p>  سيتم عرض ملخص النتائج بعد اضافة درجات الرأفة  .</p>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<h5 class="fw-bold">QUANTIX</h5>
+<p class="mb-0">Student Results Management System  2026</p>
+<small>Developed with HTML, CSS, Bootstrap & JavaScript</small>
+</footer>
+
+<script>
+
+// ========================================
+// 1. Student Class - Encapsulation
+// ========================================
+
+class Student {
+
+    #subject1;
+    #subject2;
+    #subject3;
+    #attendance;
+
+    constructor(name, s1, s2, s3, attendance) {
+
+        if (!name || name.trim() === "") {
+            throw new Error("من فضلك أدخل اسم الطالب");
+        }
+
+        this.name = name.trim();
+
+        this.subject1 = s1;
+        this.subject2 = s2;
+        this.subject3 = s3;
+        this.attendance = attendance;
+    }
+
+    set subject1(value) {
+        if (value === "" || value === null || value === undefined || !Number.isFinite(Number(value))) {
+            throw new Error("درجة المادة الأولى مطلوبة ويجب أن تكون رقمًا");
+        }
+
+        if (Number(value) < 0 || Number(value) > 100) {
+            throw new Error("درجة المادة الأولى يجب أن تكون بين 0 و100");
+        }
+
+        this.#subject1 = Number(value);
+    }
+
+    get subject1() {
+        return this.#subject1;
+    }
+
+    set subject2(value) {
+        if (value === "" || value === null || value === undefined || !Number.isFinite(Number(value))) {
+            throw new Error("درجة المادة الثانية مطلوبة ويجب أن تكون رقمًا");
+        }
+
+        if (Number(value) < 0 || Number(value) > 100) {
+            throw new Error("درجة المادة الثانية يجب أن تكون بين 0 و100");
+        }
+
+        this.#subject2 = Number(value);
+    }
+
+    get subject2() {
+        return this.#subject2;
+    }
+
+    set subject3(value) {
+        if (value === "" || value === null || value === undefined || !Number.isFinite(Number(value))) {
+            throw new Error("درجة المادة الثالثة مطلوبة ويجب أن تكون رقمًا");
+        }
+
+        if (Number(value) < 0 || Number(value) > 100) {
+            throw new Error("درجة المادة الثالثة يجب أن تكون بين 0 و100");
+        }
+
+        this.#subject3 = Number(value);
+    }
+
+    get subject3() {
+        return this.#subject3;
+    }
+
+    set attendance(value) {
+        if (value === "" || value === null || value === undefined || !Number.isFinite(Number(value))) {
+            throw new Error("نسبة الحضور مطلوبة ويجب أن تكون رقمًا");
+        }
+
+        if (Number(value) < 0 || Number(value) > 100) {
+            throw new Error("نسبة الحضور يجب أن تكون بين 0 و100");
+        }
+
+        this.#attendance = Number(value);
+    }
+
+    get attendance() {
+        return this.#attendance;
+    }
+
+    get average() {
+        return (this.#subject1 + this.#subject2 + this.#subject3) / 3;
+    }
+}
+
+
+// ========================================
+// 2. Array and DOM Elements
+// ========================================
+
+let studentsList = [];
+
+const studentForm = document.getElementById("studentForm");
+const studentName = document.getElementById("studentName");
+
+const subject1 = document.getElementById("subject1");
+const subject2 = document.getElementById("subject2");
+const subject3 = document.getElementById("subject3");
+const attendance = document.getElementById("attendance");
+
+const errorBox = document.getElementById("errorBox");
+const successBox = document.getElementById("successBox");
+
+const studentsTableBody = document.getElementById("studentsTableBody");
+
+const studentsCount = document.getElementById("studentsCount");
+const overallAverage = document.getElementById("overallAverage");
+const atRiskCount = document.getElementById("atRiskCount");
+
+const mercyBtn = document.getElementById("mercyBtn");
+const reportBox = document.getElementById("reportBox");
+
+
+// ========================================
+// 3. Add Student - Try / Catch
+// ========================================
+
+studentForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    errorBox.classList.add("d-none");
+    successBox.classList.add("d-none");
+
+    try {
+
+        const student = new Student(
+            studentName.value,
+            subject1.value,
+            subject2.value,
+            subject3.value,
+            attendance.value
+        );
+
+        studentsList.push(student);
+
+        renderStudents();
+        updateStatistics();
+
+        successBox.textContent = "تمت إضافة الطالب بنجاح!";
+        successBox.classList.remove("d-none");
+
+        studentForm.reset();
+
+        reportBox.innerHTML = `
+            <p class="text-secondary mb-0">
+                تم تحديث بيانات الطلاب. اضغط على زر لجنة الرأفة لإنشاء تقرير جديد.
+            </p>
+        `;
+
+    } catch(error) {
+
+        errorBox.textContent = error.message;
+        errorBox.classList.remove("d-none");
+
+    }
+
+});
+
+
+// ========================================
+// 4. Display Students
+// ========================================
+
+function renderStudents() {
+
+    studentsTableBody.innerHTML = "";
+
+    if (studentsList.length === 0) {
+
+        studentsTableBody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-secondary py-4">
+                    لا يوجد طلاب حتى الآن
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    studentsList.forEach((student, index) => {
+
+        const average = student.average;
+
+        const status = average >= 50
+            ? `<span class="status passed">ناجح</span>`
+            : `<span class="status failed">متعثر</span>`;
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = student.name;
+
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td></td>
+            <td>${student.subject1}</td>
+            <td>${student.subject2}</td>
+            <td>${student.subject3}</td>
+            <td><strong>${average.toFixed(2)}</strong></td>
+            <td>${student.attendance}%</td>
+            <td>${status}</td>
+            <td>
+                <button class="btn-delete" data-index="${index}" aria-label="حذف الطالب">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </td>
+        `;
+
+        row.children[1].appendChild(nameCell);
+        studentsTableBody.appendChild(row);
+
+    });
+
+}
+
+
+// ========================================
+// 5. Delete Student
+// ========================================
+
+studentsTableBody.addEventListener("click", function(event) {
+
+    const button = event.target.closest(".btn-delete");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+
+    if (Number.isInteger(index) && studentsList[index]) {
+
+        studentsList.splice(index, 1);
+
+        renderStudents();
+        updateStatistics();
+
+        reportBox.innerHTML = `
+            <p class="text-secondary mb-0">
+                تم حذف طالب. أعد تفعيل اللجنة لتحديث التقرير.
+            </p>
+        `;
+
+    }
+
+});
+
+
+// ========================================
+// 6. Update Dashboard Statistics
+// ========================================
+
+function updateStatistics() {
+
+    studentsCount.textContent = studentsList.length;
+
+    const totalAverage = studentsList.reduce(
+        (sum, student) => sum + student.average, 0
+    );
+
+    const average = studentsList.length > 0
+        ? totalAverage / studentsList.length
+        : 0;
+
+    overallAverage.textContent = average.toFixed(2) + "%";
+
+    const strugglingStudents = studentsList.filter(
+        student => student.average >= 40 && student.average <= 49
+    );
+
+    atRiskCount.textContent = strugglingStudents.length;
+
+}
+
+
+// ========================================
+// 7. Mercy Committee
+// Filter + Map + Reduce + Template Literals
+// ========================================
+
+mercyBtn.addEventListener("click", function() {
+
+    // Filter: اختيار الطلاب الذين متوسطهم بين 40 و49
+
+    const strugglingStudents = studentsList.filter(student => {
+
+        return student.average >= 40 && student.average <= 49;
+
+    });
+
+
+    // Map: إضافة خمس درجات لمتوسط كل طالب
+
+    const updatedStudents = strugglingStudents.map(student => {
+
+        return {
+            name: student.name,
+            oldAverage: student.average,
+            newAverage: Math.min(student.average + 5, 100)
+        };
+
+    });
+
+
+    // Reduce: حساب مجموع المتوسطات الجديدة
+
+    const totalAfterMercy = updatedStudents.reduce(
+        (sum, student) => sum + student.newAverage,
+        0
+    );
+
+
+    // منع القسمة على صفر
+
+    const finalAverage = updatedStudents.length > 0
+        ? totalAfterMercy / updatedStudents.length
+        : 0;
+
+
+    // عرض التقرير النهائي
+
+    if (updatedStudents.length === 0) {
+
+        reportBox.innerHTML = `
+            <div class="text-center py-3">
+                <i class="bi bi-info-circle text-primary fs-2"></i>
+                <h5 class="mt-2 fw-bold">لا يوجد طلاب متعثرون</h5>
+                <p class="text-secondary mb-0">
+                    لا توجد حالات ينطبق عليها شرط لجنة الرأفة حاليًا.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    const studentsHTML = updatedStudents.map((student, index) => {
+
+        return `
+            <div class="report-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <div>
+                    <strong>${index + 1}. ${escapeHTML(student.name)}</strong>
+                    <div class="small text-secondary">
+                        المتوسط قبل الرأفة: ${student.oldAverage.toFixed(2)}
+                    </div>
+                </div>
+
+                <span class="badge bg-success rounded-pill p-2">
+                    ${student.newAverage.toFixed(2)}
+                </span>
+
+            </div>
+        `;
+
+    }).join("");
+
+
+    reportBox.innerHTML = `
+
+        <div class="text-center mb-4">
+            <div class="stat-icon purple mx-auto">
+                <i class="bi bi-award-fill"></i>
+            </div>
+
+            <h5 class="fw-bold">  التقرير النهائي للنتائج</h5>
+
+            <p class="text-secondary small">
+                تم تحليل بيانات الطلاب المتعثرين بنجاح
+            </p>
+        </div>
+
+        <div class="row g-3 mb-3">
+
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 text-center" style="background:#f0eaff">
+                    <p class="small mb-1 text-secondary">عدد الطلاب المتعثرين</p>
+                    <h3 class="fw-bold mb-0" style="color:#7950d8">
+                        ${updatedStudents.length}
+                    </h3>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 text-center" style="background:#e3f8ee">
+                    <p class="small mb-1 text-secondary">المتوسط العام بعد الرأفة</p>
+                    <h3 class="fw-bold mb-0 text-success">
+                        ${finalAverage.toFixed(2)}
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+
+        <h6 class="fw-bold mt-4 mb-2">تفاصيل الطلاب:</h6>
+
+        ${studentsHTML}
+
+        <div class="alert alert-success mt-3 mb-0 small">
+            <i class="bi bi-check-circle-fill"></i>
+            تمت إضافة خمس درجات رأفة إلى متوسط كل طالب .
+        </div>
+
+    `;
+
+});
+
+
+// ========================================
+// 8. Safe HTML Text
+// ========================================
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function(character) {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
